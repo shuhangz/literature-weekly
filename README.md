@@ -10,7 +10,7 @@
 
 1. 让支持读取文件的助手在个人工作区打开本项目的只读副本。选择[教育示例](profiles/education.yaml)，或填写[空白模板](profiles/blank.yaml)。可直接指定文件，也可在自己的副本中用它替换 [config.yaml](config.yaml)。无需原仓库写权限。
 2. 复制下段试跑。[固定候选](demo.yaml)全为虚构，和[预期预览](EXPECTED.md)对照。每次使用仓库外全新目录，不提交输出。
-3. 真实检索时将首行改为“联网模式，使用我选定的 profiles/education.yaml（自定义时替换为实际配置路径），按实际运行日期计算窗口”。授予公开网页和 HTTPS 读取权限，需写文件时只授权预览目录。按 [OpenAlex 文档](https://developers.openalex.org/)在助手的安全设置中配置自己的 OPENALEX_API_KEY，勿贴进提示词。无密钥时仅使用可用匿名或公开来源。先查免费剩余额度，禁止自动付费。核查可用 [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) 和出版商，全文需要合法访问权限。
+3. 真实检索时将首行改为“联网模式，使用我选定的 profiles/education.yaml（自定义时替换为实际配置路径），按实际运行日期计算窗口”。授予公开网页和 HTTPS 读取权限，需写文件时只授权预览目录。按 [OpenAlex 文档](https://developers.openalex.org/)在助手的安全设置中配置自己的 OPENALEX_API_KEY，勿贴进提示词。联网优先用密钥，额度耗尽或密钥不可用时按 [备用顺序](sources.yaml) 转向免费来源。预览仅使用免费额度。核查可用 [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) 和出版商，全文需要合法访问权限。
 4. 手动核对覆盖、样卡和权限后，如需调度，在自己的 Dot 中新建任务，按所选 schedule 填时区、星期、时间和自己的起始日，先将 history.scope 改为自己的专属名称，绑定自己的配置与私有存储，单独确认私人收件人。先测试无推送预览，再自行启用。原刊起始日仅为历史信息。这里没有独立程序、命令行、Pages 或 Actions。
 
 ### 单次生成提示词
@@ -29,6 +29,7 @@
 |selection.directions、queries、exclusions|填方向、带上下文的检索式、先于评分的排除项。纯卫星门槛和[判断样例](ORIGINAL.md)仅属原刊|
 |selection.weights、target_total、suggested_recent、suggested_catchup|设四项百分权重、总篇数及新近和补读区间|
 |publication|修改语言、输出格式和配图策略，默认隔离预览，不允许配置开启公开写入|
+|retrieval.owner_task_budget|仅适用于本人明确授权的正式任务。可在每日额度用尽后继续使用已有预付余额，禁止充值。复制配置不会授权扣费，详见[预算规则](RULES.md#联网检索顺序与预算)|
 |history.scope|所有预览强制空历史，忽略范围名。fresh 仅限预览。持续运行用自己的独立范围名，按本人、刊物与范围隔离。名称不授予访问权，只有核验绑定后才能延续私有历史|
 
 ## 授权待定
