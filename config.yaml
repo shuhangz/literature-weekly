@@ -128,11 +128,11 @@ selection:
     ice_features: '"sea ice" AND (leads OR ridges OR "melt ponds" OR polynyas)'
     dynamic: (photogrammetry OR "structure from motion" OR "bundle adjustment") AND ("dynamic scene" OR "moving object" OR "moving platform")
     thermal: ("thermal infrared" OR thermography) AND ("radiometric calibration" OR "temperature calibration")
-    sensors: (camera OR LiDAR) AND (IMU OR INS OR LiDAR) AND ("extrinsic calibration" OR "time synchronization" OR "spatiotemporal calibration")
+    sensors: ((camera AND LiDAR) OR ((camera OR LiDAR) AND (IMU OR INS))) AND ("extrinsic calibration" OR "time synchronization" OR "spatiotemporal calibration")
     navigation: ("GNSS denied" OR "GPS denied" OR "GNSS degraded") AND (localization OR SLAM OR odometry)
   examples: ORIGINAL.md
 history:
-  scope: fresh
+  scope: original-weekly
   owner_policy: verified_private_continuation_only
 publication:
   default: isolated_preview

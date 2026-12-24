@@ -41,7 +41,7 @@ selection:
   queries:
     practice: ("spaced practice" OR "distributed practice") AND (classroom OR students)
 history:
-  scope: classroom-demo
+  scope: fresh
 publication:
   default: isolated_preview
   language: zh-CN
