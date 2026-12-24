@@ -1,0 +1,120 @@
+# 2026-12-24: declarative snapshot of the active Dot workflow.
+# The scheduled task runs in ChatGPT, not GitHub Actions. No credential values here.
+version: 2
+schedule:
+  timezone: Asia/Shanghai
+  weekday: Monday
+  time: "09:00"
+  first_regular_issue: "2026-12-28"
+retrieval:
+  primary: OpenAlex
+  endpoint: https://api.openalex.org/works
+  credentials:
+    environment: LiteratureWeekly
+    key_name: OPENALEX_API_KEY
+    transport: "Bearer over HTTPS"
+    allowed_domain: api.openalex.org
+    daily_budget: "free allowance only"
+  fallback: [OpenAlex_anonymous, Crossref, publisher_and_conference_catalogues, public_academic_search]
+  scite: optional_not_configured
+  coverage:
+    recent: previous_complete_monday_to_sunday
+    late_indexing_lookback_days: 28
+    catchup_lookback_days: 365
+  openalex:
+    filter:
+      source_field: primary_location.source.id
+      date_fields: [from_publication_date, to_publication_date]
+      is_retracted: false
+      type: [article, review]
+    pagination:
+      per_page: 200
+      method: page
+      check_count: true
+    select: [id, doi, title, publication_date, primary_location, best_oa_location, authorships, abstract_inverted_index, topics, type, open_access]
+  journals:
+    - id: S141808269
+      name: "Remote Sensing of Environment"
+    - id: S173339282
+      name: "ISPRS Journal of Photogrammetry and Remote Sensing"
+    - id: S4210236127
+      name: "Journal of Remote Sensing"
+    - id: S4210179989
+      name: "International Journal of Applied Earth Observation and Geoinformation"
+    - id: S2491948244
+      name: "IEEE Geoscience and Remote Sensing Magazine"
+    - id: S7804318
+      name: "GIScience & Remote Sensing"
+    - id: S111326731
+      name: "IEEE Transactions on Geoscience and Remote Sensing"
+    - id: S36798160
+      name: "Geo-Spatial Information Science"
+    - id: S199162493
+      name: "International Journal of Digital Earth"
+    - id: S117727964
+      name: "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"
+    - id: S43295729
+      name: "Remote Sensing"
+    - id: S4210193350
+      name: "Drones"
+    - id: S140111354
+      name: "The Photogrammetric Record"
+    - id: S66133898
+      name: "PFG - Journal of Photogrammetry Remote Sensing and Geoinformation Science"
+    - id: S144620930
+      name: "IEEE Transactions on Robotics"
+    - id: S151299380
+      name: "Journal of Field Robotics"
+    - id: S137773608
+      name: "Nature"
+    - id: S48977010
+      name: "Nature Geoscience"
+    - id: S3880285
+      name: "Science"
+    - id: S4210213233
+      name: "Science Robotics"
+    - id: S5407053750
+      name: "Nature Sensors"
+    - id: S169796457
+      name: "The Cryosphere"
+    - id: S141892599
+      name: "Cold Regions Science and Technology"
+    - id: S106909380
+      name: "Earth System Science Data"
+    - id: S36624081
+      name: "Geophysical Research Letters"
+    - id: S4210200322
+      name: "Journal of Geophysical Research: Oceans"
+    - id: S4210169774
+      name: "IEEE Robotics and Automation Letters"
+    - id: S199944782
+      name: "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+    - id: S25538012
+      name: "International Journal of Computer Vision"
+    - id: S2494614724
+      name: "Remote Sensing Letters"
+    - id: S162372621
+      name: "Journal of Physical Oceanography"
+  conference_sources:
+    CVF: [CVPR, ICCV, ECCV, WACV, 3DV]
+    OpenReview: [ICLR, NeurIPS, CoRL]
+    IEEE: [ICRA, IROS]
+    ISPRS: [Congress, Geospatial_Week]
+  preprints: high_relevance_only_and_label
+selection:
+  rules: RULES.md
+  weights: {topic_relevance: 40, scientific_method_value: 30, transferability: 20, evidence_reproducibility: 10}
+  target_total: [8, 12]
+  suggested_recent: [6, 9]
+  suggested_catchup: [2, 3]
+  pure_satellite_processing: exclude_unless_clear_uav_method_transfer
+  deduplicate_by: [doi, normalized_title, arxiv_id]
+publication:
+  issue_path: "issues/YYYY-MM-DD.md"
+  figure_path: "assets/YYYY-MM-DD/"
+  index: README.md
+  format: Markdown
+  figures: "Only verified reusable licensed figures with source and license, otherwise link."
+  retain_previous_issues: true
+  include_author_affiliations: true
+  publish_public_safe_content_only: true
