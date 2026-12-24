@@ -1,0 +1,46 @@
+version: 3
+schedule:
+  timezone: Asia/Shanghai
+  weekday: Monday
+  time: "09:00"
+retrieval:
+  coverage:
+    recent: previous_complete_monday_to_sunday
+    late_indexing_lookback_days: 28
+    catchup_lookback_days: 365
+  journals: []
+  conference_sources: {}
+  preprints: exclude
+  supplementary_only_if_direct: []
+selection:
+  rules: RULES.md
+  weights:
+    topic_relevance: 40
+    scientific_method_value: 30
+    transferability: 20
+    evidence_reproducibility: 10
+  target_total:
+  - 8
+  - 12
+  suggested_recent:
+  - 6
+  - 9
+  suggested_catchup:
+  - 2
+  - 3
+  deduplicate_by:
+  - doi
+  - normalized_title
+  - arxiv_id
+  directions: {}
+  exclusions: []
+  queries: {}
+history:
+  scope: fresh
+publication:
+  default: isolated_preview
+  language: zh-CN
+  format: Markdown
+  figures: licensed_or_link
+  on_error: report_and_stop
+sources: sources.yaml
