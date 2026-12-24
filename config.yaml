@@ -15,6 +15,7 @@ retrieval:
     transport: "Bearer over HTTPS"
     allowed_domain: api.openalex.org
     daily_budget: "free allowance only"
+    authentication_check: "Compare non-sensitive rate-limit quota to anonymous baseline; never log credentials."
   fallback: [OpenAlex_anonymous, Crossref, publisher_and_conference_catalogues, public_academic_search]
   scite: optional_not_configured
   coverage:
@@ -28,8 +29,10 @@ retrieval:
       is_retracted: false
       type: [article, review]
     pagination:
-      per_page: 200
-      method: page
+      per_page: 100
+      method: adaptive_cursor_if_authenticated_or_basic_page
+      basic_paging_cap: 10000
+      overflow: narrow_date_venue_or_topic_batch_or_use_authenticated_cursor
       check_count: true
     select: [id, doi, title, publication_date, primary_location, best_oa_location, authorships, abstract_inverted_index, topics, type, open_access]
   journals:
@@ -96,9 +99,10 @@ retrieval:
     - id: S162372621
       name: "Journal of Physical Oceanography"
   conference_sources:
-    CVF: [CVPR, ICCV, ECCV, WACV, 3DV]
+    CVF: [CVPR, ICCV, ECCV, WACV]
     OpenReview: [ICLR, NeurIPS, CoRL]
-    IEEE: [ICRA, IROS]
+    IEEE: [ICRA, IROS, 3DV]
+    3DV: official_annual_paper_catalogue_and_IEEE_Xplore
     ISPRS: [Congress, Geospatial_Week]
   preprints: high_relevance_only_and_label
 selection:
