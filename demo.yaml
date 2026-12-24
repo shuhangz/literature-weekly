@@ -1,0 +1,8 @@
+fictional: true
+run_date: '2025-01-13'
+candidates:
+  - {route: J, title: Spaced Practice in Classrooms, doi: 10.0000/demo, date: '2025-01-08', abstract: 两班比较中，间隔练习组四周后回忆率较高，分班方式未说明。}
+  - {route: Q, title: Spaced practice in classrooms!, doi: 'https://doi.org/10.0000/DEMO'}
+  - {route: Q, title: Student Practice Today, abstract: 课堂间隔练习仅即时测验。}
+  - {route: Q, title: Spaced Practice and Student Retention}
+  - {route: J, title: Forest Survey, abstract: 无人机林冠结构跨样地验证。}
