@@ -4,8 +4,10 @@ credentials:
   key_name: OPENALEX_API_KEY
   transport: Bearer over HTTPS
   allowed_domain: api.openalex.org
-  daily_budget: free allowance only
-  authentication_check: Compare non-sensitive rate-limit quota to anonymous baseline; never log credentials.
+  priority: key_first
+  default_budget: free_only
+  allow_top_up: false
+  authentication_check: Check response status and non-sensitive quota headers only. Never log credentials.
 fallback:
 - OpenAlex_anonymous
 - Crossref
